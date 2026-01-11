@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顺路找宠 | 全方位众包寻宠平台 - 北京旗舰版</title>
+    <!-- 使用 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式定义 */
+        :root {
+            --gold: #D4AF37;
+            --purple-ai: #9333ea;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F9E076 50%, #AA8928 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .hero-pattern {
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+        }
+
+        .status-dot {
+            height: 8px; width: 8px;
+            background-color: #D4AF37;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px #D4AF37;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+
+        .map-ping {
+            position: absolute;
+            width: 12px; height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: ping 1.5s infinite;
+        }
+
+        @keyframes ping {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        @keyframes ticker {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100%); }
+        }
+
+        .scan-line {
+            width: 100%; height: 2px; background: var(--gold);
+            position: absolute; top: 0; left: 0;
+            box-shadow: 0 0 15px var(--gold);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .grid-bg {
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="grid-bg">
+
+    <!-- 顶部动态滚动条 -->
+    <div class="bg-yellow-600/10 border-b border-yellow-600/20 py-2 relative z-[110]">
+        <div class="max-w-7xl mx-auto px-6 overflow-hidden flex items-center gap-4">
+            <span class="text-[10px] font-black text-yellow-600 shrink-0 italic">LIVE:</span>
+            <div class="h-5 overflow-hidden text-[10px] text-gray-400">
+                <div id="ticker" class="space-y-1">
+                    <div class="h-5">朝阳区骑手“张师傅”刚发现了疑似拉布拉多的踪迹...</div>
+                    <div class="h-5">海淀区任务 #8921 已成功找回，用时 127 分钟...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航 -->
+    <nav class="fixed w-full z-[100] bg-black/80 backdrop-blur-xl border-b border-white/5 top-9">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex flex-col">
+                <span class="text-xl font-black gold-gradient italic">PET-FINDER</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-[10px] font-bold tracking-widest uppercase">
+                <a href="#map" class="hover:text-yellow-500 transition-colors">实时地图</a>
+                <a href="#ai-vision" class="hover:text-yellow-500 transition-colors">AI 视觉</a>
+                <a href="#publish" class="bg-white text-black px-4 py-2 rounded-full hover:bg-yellow-500 transition-all">发布任务</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="relative min-h-screen flex items-center pt-20 hero-pattern px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 text-[10px] font-black uppercase">
+                    <span class="status-dot"></span> 全城调度中心已就绪
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tighter">
+                    众包力量 <br> <span class="gold-gradient">智能寻宠</span>
+                </h1>
+                <p class="text-gray-400 text-lg font-light leading-relaxed max-w-md">
+                    结合 1.2w+ 骑手网络与 Gemini AI，构建城市级宠物安全屏障。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#publish" class="bg-yellow-500 text-black px-8 py-4 font-black text-xs uppercase tracking-widest hover:scale-105 transition-all">立即发布</a>
+                    <a href="#map" class="border border-white/20 px-8 py-4 font-black text-xs uppercase tracking-widest hover:bg-white/5 transition-all">查看地图</a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-10 bg-yellow-500/5 blur-[100px] rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=1000&auto=format&fit=crop" class="relative rounded-[2rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" alt="宠物图">
+            </div>
+        </div>
+    </section>
+
+    <!-- 实时地图 -->
+    <section id="map" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-black italic mb-8">实时搜寻热力图</h2>
+            <div class="relative w-full aspect-video bg-neutral-900 rounded-[2rem] border border-white/5 overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop');"></div>
+                <div class="map-ping top-1/4 left-1/3"></div>
+                <div class="map-ping top-1/2 left-2/3"></div>
+                <div class="absolute bottom-8 left-8 glass-card p-4 rounded-xl">
+                    <p class="text-[10px] text-gray-500 uppercase mb-1">活跃骑手</p>
+                    <p class="text-xl font-bold">4,129 名</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 视觉模块 -->
+    <section id="ai-vision" class="py-24 bg-neutral-900/50">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative h-[400px] glass-card rounded-[2rem] flex items-center justify-center overflow-hidden">
+                <div class="scan-line"></div>
+                <div class="text-center p-8">
+                    <i class="fas fa-microchip text-5xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">AI 视觉特征提取</h3>
+                    <p class="text-gray-400 text-sm">上传照片通过 Gemini AI 进行秒级花纹指纹匹配。</p>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <h2 class="text-4xl font-black italic">不止寻找，更是精准匹配</h2>
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-4 glass-card rounded-xl">
+                        <i class="fas fa-dog text-yellow-500 text-xl"></i>
+                        <div>
+                            <p class="font-bold text-sm">多品种识别</p>
+                            <p class="text-xs text-gray-500">支持 300+ 种犬猫品类。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 glass-card rounded-xl">
+                        <i class="fas fa-location-arrow text-yellow-500 text-xl"></i>
+                        <div>
+                            <p class="font-bold text-sm">轨迹模拟</p>
+                            <p class="text-xs text-gray-500">AI 推演受惊状态下的逃跑路径。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发布表单 -->
+    <section id="publish" class="py-24 px-6">
+        <div class="max-w-3xl mx-auto glass-card p-8 md:p-12 rounded-[2rem]">
+            <h3 class="text-2xl font-black mb-8 text-center italic uppercase">启动搜寻任务</h3>
+            <form id="missionForm" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="text" id="petName" placeholder="品种 / 走失地" class="bg-transparent border-b border-white/10 p-4 w-full focus:border-yellow-500 outline-none" required>
+                    <select id="rewardSelect" class="bg-black border-b border-white/10 p-4 w-full focus:border-yellow-500 outline-none">
+                        <option value="500">¥500 (众包扩散)</option>
+                        <option value="1999">¥1999 (科技护航)</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <textarea id="petDesc" placeholder="宠物习性描述..." class="bg-transparent border-b border-white/10 p-4 w-full h-32 focus:border-yellow-500 outline-none"></textarea>
+                    <button type="button" id="aiEnhanceBtn" class="absolute right-4 top-4 text-purple-400 text-xs font-bold">✨ AI 优化</button>
+                    <div id="aiLoading" class="hidden absolute inset-0 bg-black/50 flex items-center justify-center">
+                        <span class="animate-spin">⌛</span>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-5 bg-yellow-500 text-black font-black uppercase tracking-widest rounded-full hover:brightness-110 transition-all">发布任务</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 结果弹窗 -->
+    <div id="scanModal" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 hidden p-6">
+        <div class="max-w-xs w-full glass-card p-10 rounded-3xl text-center">
+            <i class="fas fa-satellite-dish text-4xl text-yellow-500 mb-4 animate-pulse"></i>
+            <h4 class="text-lg font-bold mb-4">指令已下达</h4>
+            <div id="logLines" class="text-[10px] text-gray-500 font-mono text-left h-24 overflow-hidden mb-6"></div>
+            <button id="closeModal" class="w-full py-3 bg-white text-black font-bold text-xs rounded-lg uppercase">确认</button>
+        </div>
+    </div>
+
+    <footer class="py-12 border-t border-white/5 text-center text-[8px] text-gray-600 uppercase tracking-widest">
+        © 2026 PET-FINDER BEIJING. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        // 脚本执行保护，防止全局错误导致页面崩溃
+        window.onload = function() {
+            const apiKey = ""; 
+
+            // API 调用
+            async function callGemini(prompt, systemPrompt = "") {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "AI 响应异常";
+                } catch (e) {
+                    return "网络请求失败";
+                }
+            }
+
+            // AI 优化文案
+            const aiBtn = document.getElementById('aiEnhanceBtn');
+            if(aiBtn) {
+                aiBtn.onclick = async () => {
+                    const petInfo = document.getElementById('petName').value;
+                    const petDesc = document.getElementById('petDesc');
+                    if (!petInfo) { alert("请先填写档案"); return; }
+                    document.getElementById('aiLoading').classList.remove('hidden');
+                    const res = await callGemini(`宠物:${petInfo}, 描述:${petDesc.value}`, "优化寻宠文案");
+                    petDesc.value = res;
+                    document.getElementById('aiLoading').classList.add('hidden');
+                };
+            }
+
+            // 表单提交模拟
+            const missionForm = document.getElementById('missionForm');
+            const modal = document.getElementById('scanModal');
+            const logLines = document.getElementById('logLines');
+            const logs = ["> 建立链路...", "> 筛选骑手...", "> 任务下发中...", "> [成功] 2401人接收"];
+
+            if(missionForm) {
+                missionForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    modal.classList.remove('hidden');
+                    logLines.innerHTML = "";
+                    let i = 0;
+                    const interval = setInterval(() => {
+                        if (i < logs.length) {
+                            const p = document.createElement('p');
+                            p.innerText = logs[i];
+                            logLines.appendChild(p);
+                            i++;
+                        } else {
+                            clearInterval(interval);
+                        }
+                    }, 500);
+                };
+            }
+
+            const closeBtn = document.getElementById('closeModal');
+            if(closeBtn) closeBtn.onclick = () => modal.classList.add('hidden');
+        };
+    </script>
+</body>
+</html>
